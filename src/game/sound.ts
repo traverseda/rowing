@@ -1,4 +1,5 @@
 import { sitePath } from '../paths.ts'
+import { external } from '../external.ts'
 
 export type Track = {
   file:string
@@ -70,7 +71,8 @@ export class Sound {
       if(this.context.state==='suspended') void this.context.resume()
     }
     // In-app map changes can happen after the initial user gesture.
-    if(navigator.userActivation?.hasBeenActive) unlock()
+    // With external control the first click can be in the other app.
+    if(navigator.userActivation?.hasBeenActive || external) unlock()
     const {signal}=this.events
     window.addEventListener('click',unlock,{signal})
     window.addEventListener('keydown',e=>{if(!e.repeat) unlock()},{signal})

@@ -226,3 +226,6 @@ body > canvas.crossing {opacity:0}
 #stats small {display:block;font-size:12px}
 #stats #stats-warning {color:#ffc693}
 #stats-export {margin-top:14px}
+
+/* With external control another app moves the boat along the default route. */
+body.external :is(#fork,#studio,#debug,#drive,#auto,#row,.ride-controls,#handling,#tracking,#copy-tuning) {display:none!important}

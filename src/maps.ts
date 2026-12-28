@@ -1,5 +1,6 @@
 import { placeName } from './game/placeNames'
 import { tests, toggleCatalog } from './catalog'
+import { controlQuery, external } from './external'
 import { regions } from './game/regions'
 import { aurora } from './game/aurora'
 import { coral } from './game/coral'
@@ -19,7 +20,8 @@ const query=new URLSearchParams(location.search)
 export const spawn=query.get('spawn')??undefined
 
 export function spawnQuery(start:string) {
-  const params=new URLSearchParams({spawn:start})
+  const params=new URLSearchParams(controlQuery)
+  params.set('spawn',start)
   if(seed!==44) params.set('seed',String(seed))
   return '?'+params
 }
@@ -131,7 +133,7 @@ export function chooser(db:SceneDatabase,current:string,onClear:(id:string,cours
         for(const key of starts.slice(initial)) group.append(new Option(placeName(c,key),key))
         select.append(group)
       }
-      select.add(new Option('Free drive','free-0'))
+      if(!external) select.add(new Option('Free drive','free-0'))
       const total=Object.keys(c.nodes).filter(id=>!c.portals?.[id]).length
       el('unlock-count').textContent=starts.length+' / '+total+' available'
       const start=new URLSearchParams(location.search).get('spawn')
