@@ -27,9 +27,9 @@ try {
   })
   await page.click('#map')
   assert.equal(await page.locator('#spawn optgroup option').count(),1)
-  assert.equal(await page.isVisible('#direction'),false)
+  assert.deepEqual(await page.locator('#direction option').allTextContents(),['Quay','Pier · new'])
   await page.selectOption('#spawn','Quay')
-  assert.deepEqual(await page.locator('#direction option').allTextContents(),['Breakwater · new','Old Town · new'])
+  assert.deepEqual(await page.locator('#direction option').allTextContents(),['West Reach · new','Old Town · new','South Quay'])
   await page.selectOption('#direction','Quay>Old Town')
   await page.click('#launch')
   await ready()
@@ -49,10 +49,33 @@ try {
   page.once('dialog',d=>d.accept())
   await page.click('#clear-selected')
   assert.equal(await page.locator('#spawn optgroup option').count(),0)
-  assert.equal(await page.isVisible('#direction'),false)
+  assert.deepEqual(await page.locator('#direction option').allTextContents(),['Quay · new','Pier · new'])
   await page.reload()
   await ready()
   assert.deepEqual(await position(),['Marina','Quay',0])
+  // An embedded ride can inherit a saved Free drive URL from a desktop ride.
+  const base=server.resolvedUrls.local[0]
+  await page.route(base+'controller',route=>route.fulfill({contentType:'text/html',body:'<body></body>'}))
+  await page.goto(base+'controller')
+  await page.evaluate(url=>{
+    const frame=document.createElement('iframe')
+    frame.name='game'
+    frame.width='960'
+    frame.height='600'
+    addEventListener('message',event=>{
+      if(event.source===frame.contentWindow && event.data?.type==='ready')
+        frame.contentWindow.postMessage({target:'stillwater',type:'data',speed:4},location.origin)
+    })
+    frame.src=url
+    document.body.append(frame)
+  },base+'?control=external&spawn=free-0#Stillwater/Sunspire')
+  await page.frameLocator('iframe').locator('#radar').waitFor()
+  const game=page.frame({name:'game'})
+  await game.waitForFunction(()=>window.main?.viewer.scene?.pilot?.voyage.progress>0)
+  assert.equal(await game.evaluate(()=>!!main.viewer.scene.pilot.drive),false)
+  await game.click('#map')
+  assert.equal(await game.locator('#spawn option[value="free-0"]').count(),0)
+  assert.equal(await game.inputValue('#spawn'),'Marina')
   assert.deepEqual(errors,[])
   console.log('Junction spawning passed')
 } finally {

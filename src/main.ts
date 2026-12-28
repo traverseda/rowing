@@ -176,7 +176,7 @@ async function boot() {
     lake.trails=params.has('scout') ? params.has('buoys') : localStorage.getItem('trails')!=='off'
   }
   bindTrails()
-  const startFree=!(edge && lake?.voyage.tracks.has(edge)) && !(course && startSpawn && (Object.hasOwn(course.nodes,startSpawn) || lake?.voyage.tracks.has(startSpawn)))
+  const startFree=!(external && lake) && !(edge && lake?.voyage.tracks.has(edge)) && !(course && startSpawn && (Object.hasOwn(course.nodes,startSpawn) || lake?.voyage.tracks.has(startSpawn)))
   let roaming=bsp && startFree
   if(!bsp && startFree) lake?.toggleDrive()
   get('drive').hidden=!lake
@@ -558,7 +558,7 @@ async function boot() {
         const grade=auto || roaming || !tuning.values.terrain ? 0 : lake!.grade
         rowing.advance(step,dt,grade)
         if(link) {
-          rowing.distance=before+link.advance(step,dt)
+          rowing.distance=before+link.advance(step)
           rowing.speed=link.speed
         }
         const metres=rowing.distance-before
