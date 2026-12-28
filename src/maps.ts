@@ -138,7 +138,7 @@ export function chooser(db:SceneDatabase,current:string,onClear:(id:string,cours
       el('unlock-count').textContent=starts.length+' / '+total+' available'
       const start=new URLSearchParams(location.search).get('spawn')
       const from=start?.split('>')[0]
-      if(location.hash.slice(1).split(';')[0]===id && from && (starts.includes(from)||from==='free-0')) {
+      if(location.hash.slice(1).split(';')[0]===id && from && (starts.includes(from)||(!external && from==='free-0'))) {
         select.value=from
       }
       exits(start??undefined)
