@@ -12,6 +12,8 @@ try {
     args:['--enable-unsafe-swiftshader']
   })
   const page=await browser.newPage({viewport:{width:800,height:480}})
+  const silent=process.argv.includes('--silent')
+  if(silent) await page.addInitScript(()=>localStorage.setItem('sound','off'))
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error'||m.text().includes('GL_INVALID')) errors.push(m.text())})
@@ -32,10 +34,11 @@ try {
   await page.click('#row')
   await page.waitForFunction(()=>document.querySelector('#fork').textContent.includes('Cyan boost'))
   await page.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>1.9)
-  assert.equal(await page.evaluate(()=>tones.length),2)
+  assert.equal(await page.evaluate(()=>tones.length),silent?0:2)
   if(process.env.SHOT) await page.screenshot({path:process.env.SHOT})
   await page.click('#restart')
   await page.waitForFunction(()=>Number(document.querySelector('#speed').textContent)===0)
+  await page.click('#helm-toggle')
   await page.click('#drive')
   await page.evaluate(()=>{
     const p=main.viewer.scene.pilot
@@ -51,9 +54,13 @@ try {
   await page.click('#row')
   await page.waitForFunction(()=>document.querySelector('#fork').textContent.includes('Gold boost'))
   await page.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>3.6)
-  assert.equal(await page.evaluate(()=>tones.length),4)
+  assert.equal(await page.evaluate(()=>tones.length),silent?0:4)
   await page.click('#restart')
-  await page.click('#sound')
+  if(!silent) {
+    await page.click('#helm-toggle')
+    await page.click('#sound')
+  }
+  await page.click('#helm-toggle')
   await page.click('#drive')
   await page.evaluate(()=>{
     const v=main.viewer.scene.pilot.voyage
@@ -61,9 +68,9 @@ try {
   })
   await page.click('#auto')
   await page.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>5.2)
-  assert.equal(await page.evaluate(()=>tones.length),4)
+  assert.equal(await page.evaluate(()=>tones.length),silent?0:4)
   assert.deepEqual(errors,[])
-  console.log('Guided cyan, reverse free-drive gold, restart, audio, mute and Cruise passed.')
+  console.log('Guided cyan, reverse free-drive gold, restart and Cruise passed.',silent?'Sound stayed off.':'Audio and mute passed.')
 } finally {
   await browser?.close()
   await server.close()

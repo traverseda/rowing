@@ -8,6 +8,7 @@ const browser=await chromium.launch({
 })
 try {
   const page=await browser.newPage({viewport:{width:820,height:480}})
+  await page.addInitScript(()=>localStorage.setItem('sound','off'))
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error'||m.text().includes('GL_INVALID'))errors.push(m.text())})
@@ -62,6 +63,7 @@ try {
     assert.equal(await page.locator('#entries [data-game="Canals"]').count(),0)
     await page.click('#row')
     await page.waitForFunction(()=>Number(document.querySelector('#distance').textContent)>0)
+    await page.click('#helm-toggle')
     await page.click('#drive')
     assert.equal(await page.textContent('#drive'),'Join course')
     await page.click('#map')

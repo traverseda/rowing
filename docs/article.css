@@ -19,4 +19,5 @@ figcaption{margin:.6em 0 0}
 a{color:#006461;text-underline-offset:3px}
 footer{margin-top:3em;border-top:1px solid #a2b9b6;padding-top:1em}
 @media(max-width:680px){small{font-size:12px;letter-spacing:.11em}.pair{grid-template-columns:1fr}article{padding:2em 0}section,header,footer{width:96%}}
+@media screen and (prefers-color-scheme:dark){body{color-scheme:dark;background:#0c1e2b;color:#fff8ea}a{color:#88e3d5}small,figcaption,footer{color:#b6cfd5}footer{border-color:#416277}}
 @media print{body{font-size:11pt;background:white}article{padding:0;width:100%}h1{font-size:36pt}h2{font-size:21pt;break-after:avoid}figure,.pair{break-inside:avoid}figcaption,footer,small{font-size:9pt}}

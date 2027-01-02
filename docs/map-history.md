@@ -126,6 +126,10 @@ Alex caught the infield entry at Lon Lon Ranch and the approach to Ganon’s Cas
 
 The Monsoon entry now compares its return rivers with Cabana's beachfront bearing and the view through Aurora's railway arch. The illustrations reuse real seated views from the design notes. The entry keeps The Lock Flight as a proposal and distinguishes a resting lift from the existing terrain effect. This is an editorial update, not a new ride or new rider feedback. Continue the existing entry and its experiments rather than replacing the dev log with release announcements.
 
+### The phone view at Haven · 2027-01-02
+
+A phone rider reported that the top buttons occupied too much of the full-screen view (GitHub #3). In desktop Chromium at 890 × 453, the old header crossed the railway at Haven. The compact header leaves the track visible and the course picker one tap away. The [seated comparison and reverse approach](devlog/pocket-helm/index.html) show the same geometry in both directions. The atlas, effort and branches are unchanged. This is a browser observation, not new feedback from Alex. Reach during a real workout remains to be checked.
+
 ### The road to North · 2026-12-23
 
 At North the two signs offered a choice before there was anything to choose. Steps and Ruins followed the same road for 31 m. Now there’s one approach and the fork at Terrace marks the start of the climb. All 22 laps still work. The old exploration records carry over to both pieces of road.

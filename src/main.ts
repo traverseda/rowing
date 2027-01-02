@@ -59,6 +59,19 @@ if(revision) {
 }
 async function boot() {
   document.body.classList.toggle('external',external)
+  const helm=get('helm'), menu=get('helm-toggle')
+  if ('showPopover' in helm) {
+    const compact=matchMedia('(max-width: 1100px)')
+    const layout=()=>{
+      helm.toggleAttribute('popover',compact.matches)
+      menu.hidden=!compact.matches
+    }
+    layout()
+    compact.addEventListener('change',layout)
+    helm.addEventListener('click',e=>{
+      if(helm.matches(':popover-open') && (e.target as Element).closest('a,button')) helm.hidePopover()
+    },true)
+  }
   await loadCatalog()
   await loadRustLib()
   const canvas=document.querySelector('canvas')!
@@ -297,10 +310,12 @@ async function boot() {
   }
   driveLabel()
   get('drive').onclick=toggleDrive
-  get('overlay').addEventListener('click',()=>{if(!editing) canvas.focus()})
+  get('overlay').addEventListener('click',()=>{
+    if(!editing && !document.querySelector('dialog[open]') && !(helm.hasAttribute('popover') && helm.matches(':popover-open'))) canvas.focus()
+  })
   window.addEventListener('keydown',e=>{
     if(crossing || editing || tuning.openVR || e.repeat || document.querySelector('dialog[open]')) return
-    if(e.code==='Space') { e.preventDefault();if(!external) stroke() }
+    if(e.code==='Space' && !(e.target as Element)?.closest?.('button,a')) { e.preventDefault();if(!external) stroke() }
     if(e.code==='KeyR') restart()
     if(e.code==='KeyM') get('sound').click()
     if(e.code==='KeyT') trails.click()

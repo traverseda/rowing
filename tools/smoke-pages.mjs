@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {mkdirSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
+import {checkCompactHelm} from './compact-helm.mjs'
 const server=process.argv[2]?null:await preview({configFile:false,base:process.env.VITE_BASE_PATH??'/rowing/',build:{outDir:'dist'},preview:{host:'127.0.0.1',port:0}})
 const site=(process.argv[2]??server.resolvedUrls.local[0]).replace(/\/?$/,'/')
 const captures=process.argv[3]??process.env.CAPTURE_DIR
@@ -37,8 +38,16 @@ try {
   await page.getByRole('button',{name:'Cruise',exact:true}).click()
   await page.getByRole('button',{name:'Stop cruise',exact:true}).waitFor()
   await page.getByRole('button',{name:'Restart',exact:true}).click()
+  await checkCompactHelm(page,site)
   await page.getByRole('link',{name:'Devlog',exact:true}).click()
   assert.equal(new URL(page.url()).pathname,new URL(site+'blog/').pathname)
+  await page.getByRole('link',{name:'Room for the railway',exact:true}).click()
+  await page.waitForFunction(()=>document.images.length===3&&[...document.images].every(img=>img.complete&&img.naturalWidth>0))
+  for(const [scheme,bg] of [['dark','rgb(12, 30, 43)'],['light','rgb(245, 245, 239)']]) {
+    await page.emulateMedia({colorScheme:scheme})
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),bg)
+  }
+  await page.getByRole('link',{name:'All dev log entries'}).click()
   await page.getByRole('link',{name:'Read the dev log →',exact:true}).click()
   assert.equal(new URL(page.url()).pathname,new URL(site+'docs/devlog/monsoon/').pathname)
   await page.locator('article h1').waitFor()
@@ -47,7 +56,7 @@ try {
   if(captures)await page.screenshot({path:captures+'/monsoon-devlog-desktop.png',fullPage:true})
   for(const width of [390,320]) {
     await page.setViewportSize({width,height:844})
-    for(const path of ['blog/','docs/devlog/monsoon/','docs/vistas/','docs/maps.html']) {
+    for(const path of ['blog/','docs/devlog/monsoon/','docs/devlog/pocket-helm/','docs/vistas/','docs/maps.html']) {
       await page.goto(site+path)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflows at '+width+'px: '+path)
     }

@@ -29,7 +29,10 @@
   <canvas></canvas>
   <div id="overlay"><header>
     <h1><svg viewBox="0 0 40 24" width="40" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 8 Q6 3 11 8 T21 8 T31 8 T41 8 M1 16 Q6 11 11 16 T21 16 T31 16 T41 16"/></svg>Stillwater</h1>
-    <nav><button id="map" aria-haspopup="dialog">Maps</button><button id="open-stats" aria-haspopup="dialog">Stats</button><button id="settings" aria-haspopup="dialog">Settings</button><button id="debug">Debug</button><a href="%BASE_URL%blog/">Devlog</a><a href="https://github.com/traverseda/rowing">Source</a></nav><div><button id="sound" hidden title="Toggle sound (M)">Sound on</button> <button id="trails" aria-pressed="true" title="Toggle trails (T)">Trails</button> <button id="drive" aria-pressed="false">Free drive</button> <button id="studio">Studio</button>　<span id="distance">0</span> m　<span id="speed">0.0</span> m/s</div>
+    <button id="map" aria-haspopup="dialog">Maps</button>
+    <button id="helm-toggle" popovertarget="helm" hidden>Menu</button>
+    <div id="helm"><nav aria-label="Ride menu"><button id="open-stats" aria-haspopup="dialog">Stats</button><button id="settings" aria-haspopup="dialog">Settings</button><button id="debug">Debug</button><a href="%BASE_URL%blog/">Devlog</a><a href="https://github.com/traverseda/rowing">Source</a></nav><div><button id="sound" hidden title="Toggle sound (M)">Sound on</button> <button id="trails" aria-pressed="true" title="Toggle trails (T)">Trails</button> <button id="drive" aria-pressed="false">Free drive</button> <button id="studio">Studio</button></div></div>
+    <span id="readings"><span id="distance">0</span> m　<span id="speed">0.0</span> m/s</span>
   </header>
   <canvas id="radar" width="560" height="360" aria-label="Current position" hidden></canvas>
   <main><div id="cross" role="status" hidden></div><div id="fork"></div>

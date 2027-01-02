@@ -227,5 +227,24 @@ body > canvas.crossing {opacity:0}
 #stats #stats-warning {color:#ffc693}
 #stats-export {margin-top:14px}
 
+#helm:not([popover]) {display:contents}
+#readings {white-space:nowrap}
+header:has(#helm[popover]) {flex-wrap:nowrap;justify-content:flex-start;gap:6px;padding:4px 8px}
+header:has(#helm[popover]) h1 {display:none}
+header:has(#helm[popover]) #readings {margin-left:auto;font-size:14px;text-shadow:0 1px 3px #061723}
+#overlay header:has(#helm[popover]) :is(#map,#helm-toggle) {
+  min-width:44px;min-height:44px;padding:5px 12px;font-size:15px;border-radius:10px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+#overlay #helm-toggle {flex-shrink:0;background:#12344c;color:#fff7e6;border:1px solid #608593}
+#helm[popover] {
+  position:fixed;inset:52px auto auto 8px;margin:0;padding:10px;box-sizing:border-box;
+  width:min(328px,calc(100vw - 16px));max-height:calc(100dvh - 60px);overflow:auto;
+  color:#fff7e6;background:#102942;border:1px solid #608593;border-radius:12px;box-shadow:0 4px 16px #04121f99
+}
+#helm[popover] :is(nav,div) {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#helm[popover] div {margin-top:8px;border-top:1px solid #416277;padding-top:8px}
+#overlay #helm[popover] :is(button,a) {box-sizing:border-box;min-width:0;min-height:44px;padding:10px;text-align:center;font-size:15px}
+
 /* With external control another app moves the boat along the default route. */
 body.external :is(#fork,#studio,#debug,#drive,#auto,#row,.ride-controls,#handling,#tracking,#copy-tuning) {display:none!important}

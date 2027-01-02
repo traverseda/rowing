@@ -28,7 +28,9 @@ the spoiler control. Height layers are available in the authoring tools.
 
 ## Stillwater courses
 
-Read the [dev log](blog/index.html) for the illustrated Monsoon Market entry and a first look at The Lock Flight.
+On narrow screens, tap the course name to choose a map. Open **Menu** for Settings, Trails and Stats. Row and Cruise stay on screen during manual rides.
+
+Read the [dev log](blog/index.html) for the phone view at Haven, Monsoon Market and the proposed Lock Flight.
 
 Read the [map history and creative direction](docs/map-history.md) before designing a new ride.
 

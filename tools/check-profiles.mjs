@@ -15,6 +15,7 @@ try {
   page.on('pageerror',e=>{errors.push(e.message);console.error(e)})
   const click=id=>page.locator(id).evaluate(button=>button.click())
   await page.addInitScript(()=>{
+    localStorage.setItem('sound','off')
     if(localStorage.getItem('seeded')) return
     localStorage.setItem('seeded','true')
     localStorage.setItem('rowing.sim.v1','{"strength":7}')

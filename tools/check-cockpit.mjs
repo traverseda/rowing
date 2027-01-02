@@ -15,6 +15,7 @@ try {
   page.on('pageerror',error=>errors.push(error.message))
   page.on('console',m=>{if(m.type()==='error'||m.text().includes('GL_INVALID')) errors.push(m.text())})
   await page.addInitScript(()=>{
+    localStorage.setItem('sound','off')
     Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})
     // Start away from the tracking origin with a nonzero yaw. Use the
     // browser's real XRRigidTransform for the offset and its inverse.

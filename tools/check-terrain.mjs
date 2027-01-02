@@ -12,6 +12,7 @@ try {
     args:['--enable-unsafe-swiftshader']
   })
   const page=await browser.newPage({viewport:{width:960,height:600}})
+  await page.addInitScript(()=>localStorage.setItem('sound','off'))
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(server.resolvedUrls.local[0]+'?spawn=Pines#Stillwater/Sunspire')
@@ -39,6 +40,7 @@ try {
   await page.click('#row')
   await page.waitForFunction(()=>Number(document.querySelector('#distance').textContent)>=6)
   assert.ok(Number(await page.textContent('#speed'))>1.6)
+  await page.click('#helm-toggle')
   await page.click('#settings')
   await page.selectOption('#sim-terrain','0')
   await page.keyboard.press('Escape')

@@ -19,11 +19,12 @@ try {
   const stats=await page.evaluate(async()=>{
     const scene=main.viewer.scene,gl=main.canvas.getContext('webgl2')
     const original=scene.render,submit=scene.list.submitRenderInst
+    const indexCount=scene.indices.byteSize/Uint32Array.BYTES_PER_ELEMENT
     const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
     let full=false,draws=0,vertices=0,mirrored=0
     scene.list.submitRenderInst=function(inst){
-      if(inst._renderPipelineDescriptor.program===scene.shore){draws++;vertices+=inst.getDrawCount()}
-      if(inst._renderPipelineDescriptor.program===scene.reflection)mirrored+=inst.getDrawCount()
+      if(inst._renderPipelineDescriptor.program===scene.programs.shore){draws++;vertices+=inst.getDrawCount()}
+      if(inst._renderPipelineDescriptor.program===scene.programs.reflection)mirrored+=inst.getDrawCount()
       return submit.call(this,inst)
     }
     scene.render=function(device,input) {
@@ -48,11 +49,11 @@ try {
       const a=await snap(false)
       const stats={key,draws,triangles:vertices/3,mirrored:mirrored/3}
       const b=await snap(true)
-      if(vertices!==scene.count)throw Error('Incomplete reference draw '+key)
+      if(vertices!==indexCount)throw Error('Incomplete reference draw '+key)
       if(!a.every((v,i)=>v===b[i]))throw Error('Culling changed pixels at '+key)
       rows.push(stats)
     }
-    return {total:scene.count/3,rows}
+    return {total:indexCount/3,rows}
   })
   assert.deepEqual(errors,[])
   const mean=Math.round(stats.rows.reduce((s,r)=>s+r.triangles,0)/stats.rows.length)
